@@ -3,8 +3,8 @@ import "encoding/binary"
 type Footer struct { FilterOffset, FilterLen uint64 }
 func Encode(f Footer) []byte {
 	b := make([]byte, 16)
-	binary.LittleEndian.PutUint64(b[0:8], f.FilterLen)
-	binary.LittleEndian.PutUint64(b[8:16], f.FilterOffset)
+	binary.LittleEndian.PutUint64(b[0:8], f.FilterOffset)
+	binary.LittleEndian.PutUint64(b[8:16], f.FilterLen)
 	return b
 }
 func Decode(b []byte) Footer {
